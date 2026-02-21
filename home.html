@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Bay · 5-star Hotel · Interactive Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #ffffff; color: #1e1e2a; line-height: 1.6; }
+        :root { --deep-blue: #0a2540; --rich-black: #121212; --pure-white: #ffffff; --shadow: 0 20px 35px -8px rgba(5,15,35,0.2); }
+        h1, h2, h3, .logo span { font-family: 'Playfair Display', serif; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        
+        /* Header & Navigation */
+        header { background: var(--rich-black); padding: 0.7rem 2rem; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--deep-blue); }
+        .logo i { font-size: 2.3rem; color: var(--pure-white); }
+        .logo span { font-size: 1.8rem; color: var(--pure-white); text-transform: uppercase; border-left: 2px solid white; padding-left: 1rem; }
+        .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+        .nav-links a { color: #d0d9ec; text-decoration: none; font-weight: 500; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: 0.2s; cursor: pointer; }
+        .nav-links a:hover, .nav-links a.active { border-bottom-color: white; color: white; }
+        
+        /* Hero Section */
+        .hero { background: linear-gradient(70deg, #0a2540 0%, #1f3b5c), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2070&q=80'); background-size: cover; background-position: center; background-blend-mode: overlay; min-height: 70vh; display: flex; align-items: center; color: white; }
+        .hero h1 { font-size: 4.5rem; font-weight: 400; letter-spacing: 4px; color: white; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.5rem; margin: 1rem 0; }
+        
+        /* Sections */
+        .section { margin: 3.5rem 0; }
+        .section-heading { font-size: 2.2rem; border-left: 6px solid var(--deep-blue); padding-left: 1.5rem; margin-bottom: 2rem; color: var(--rich-black); font-family: 'Playfair Display', serif; }
+        
+        /* Grid Layouts */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 2rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; }
+        
+        /* Cards */
+        .card { background: white; border-radius: 0; box-shadow: var(--shadow); overflow: hidden; transition: transform 0.2s; border: 1px solid #eef2f7; }
+        .card:hover { transform: translateY(-8px); }
+        .card-img { width: 100%; height: 220px; object-fit: cover; }
+        .card-content { padding: 1.8rem 1.5rem; }
+        .card-content h3 { font-size: 1.7rem; color: var(--deep-blue); margin-bottom: 0.8rem; }
+        
+        /* Buttons */
+        .btn { display: inline-block; background: transparent; border: 2px solid var(--deep-blue); color: var(--rich-black); padding: 0.7rem 2rem; font-weight: 600; text-decoration: none; transition: 0.2s; cursor: pointer; }
+        .btn:hover { background: var(--deep-blue); color: white; }
+        .btn-blue { background: var(--deep-blue); border: 2px solid var(--deep-blue); color: white; }
+        .btn-blue:hover { background: transparent; color: var(--deep-blue); }
+        
+        /* Badges */
+        .badge-blue { background: #e2eaf8; color: var(--deep-blue); padding: 0.2rem 1rem; font-weight: 600; font-size: 0.8rem; display: inline-block; border-left: 3px solid var(--deep-blue); }
+        
+        /* Interactive Panels */
+        .info-panel { display: none; background: #f8faff; padding: 2rem; margin-top: 1rem; border-left: 5px solid var(--deep-blue); animation: slideDown 0.5s ease; }
+        .info-panel.active { display: block; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Stats */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; background: #d9e5f5; padding: 2rem; text-align: center; margin: 3rem 0; }
+        .stat-item i { font-size: 2rem; color: var(--deep-blue); }
+        .stat-item strong { display: block; font-size: 1.5rem; color: var(--deep-blue); }
+        
+        /* Form Elements */
+        .form-card { background: white; padding: 2.5rem; box-shadow: var(--shadow); border: 1px solid #eef2f7; }
+        .input-group { margin-bottom: 1.5rem; }
+        .input-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--deep-blue); }
+        .input-group input, .input-group select, .input-group textarea { width: 100%; padding: 0.9rem 1rem; border: 1px solid #ccc; background: #fcfdff; font-size: 1rem; }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        
+        /* Celebrity List */
+        .celebrity-list { columns: 2; list-style: none; padding: 0; }
+        .celebrity-list li { padding: 0.5rem 0; border-bottom: 1px dotted #eee; position: relative; padding-left: 1.8rem; }
+        .celebrity-list li::before { content: "▹"; color: var(--deep-blue); position: absolute; left: 0; font-size: 1.2rem; }
+        
+        /* Info Table */
+        .info-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        .info-table td { padding: 0.8rem; border-bottom: 1px solid #eef2f7; }
+        .info-table td:first-child { font-weight: 600; color: var(--deep-blue); width: 40%; }
+        
+        /* Map Container */
+        .map-container { width: 100%; height: 400px; border: 0; box-shadow: var(--shadow); margin: 2rem 0; }
+        
+        /* Footer */
+        footer { background: var(--rich-black); color: #cdd9ed; padding: 3rem 2rem 2rem; margin-top: 4rem; border-top: 4px solid var(--deep-blue); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2.5rem; max-width: 1300px; margin: 0 auto; }
+        .footer-col i { color: white; margin-right: 0.7rem; }
+        .copyright { text-align: center; border-top: 1px solid #1f3f5c; padding-top: 2rem; margin-top: 2rem; }
+        
+        /* Back to top button */
+        #backToTop { position: fixed; bottom: 30px; right: 30px; background: var(--deep-blue); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; font-size: 1.2rem; box-shadow: var(--shadow); transition: 0.2s; opacity: 0; visibility: hidden; z-index: 100; }
+        #backToTop.show { opacity: 1; visibility: visible; }
+        #backToTop:hover { background: #1f4b7a; transform: scale(1.1); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-crown"></i>
+            <span>AZURE BAY</span>
+        </div>
+        <div class="nav-links">
+            <a onclick="showSection('home')" class="active">Home</a>
+            <a onclick="showSection('about')">About Us</a>
+            <a onclick="showSection('booking')">Booking</a>
+            <a onclick="showSection('management')">Management</a>
+            <a onclick="showSection('ratings')">Ratings</a>
+            <a onclick="showSection('attractions')">Attractions</a>
+            <a onclick="showSection('meetings')">Meetings & Events</a>
+            <a onclick="showSection('services')">Services</a>
+            <a onclick="showSection('contact')">Contact</a>
+            <a onclick="showSection('login')">Login</a>
+            <a onclick="showSection('register')">Register</a>
+        </div>
+    </header>
+
+    <main id="page-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>AZURE BAY</h1>
+                <p>Where the ocean meets five‑star devotion</p>
+                <a onclick="showSection('booking')" class="btn btn-blue" style="cursor: pointer;">EXCLUSIVE STAY</a>
+            </div>
+        </section>
+        
+        <div class="container">
+            <!-- HOME PANEL - Main home page information -->
+            <div id="home-panel" class="info-panel active">
+                <h2 class="section-heading" style="border-left: none; padding-left: 0;"><i class="fas fa-hotel"></i> Welcome to Azure Bay</h2>
+                
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80" alt="Historic hotel">
+                        <div class="card-content">
+                            <h3>Since 1972</h3>
+                            <p>Founded by the Vanderbilt family as a private retreat, Azure Bay opened its doors as a public hotel in 1975. The original mansion, built in 1920, still serves as the main lobby and houses the Vanderbilt library.</p>
+                            <p>Over five decades, we have welcomed royalty, heads of state, and discerning travelers from every continent. In 2010, a $50 million renovation preserved the historic charm while adding modern luxuries.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80" alt="Hotel lobby">
+                        <div class="card-content">
+                            <h3>Heritage Preserved</h3>
+                            <p>The original crystal chandeliers, marble fireplaces, and hand-painted ceilings have been meticulously restored. Our archives contain guest books signed by Grace Kelly, Winston Churchill, and Coco Chanel.</p>
+                            <p><strong>Staff-to-guest ratio:</strong> 3:1 · Personal butlers · 24/7 concierge · Same-day laundry</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-3" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80" alt="Pool service">
+                        <div class="card-content">
+                            <h3>Unmatched Service</h3>
+                            <p>With a 3:1 staff-to-guest ratio, every need is anticipated. Personal butlers, 24/7 concierge, and same-day laundry.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80" alt="Private beach">
+                        <div class="card-content">
+                            <h3>Exclusive Beach Access</h3>
+                            <p>Only hotel guests can access Hidden Beach Cove – a pristine stretch of white sand with complimentary cabanas and beverage service.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" alt="Award plaque">
+                        <div class="card-content">
+                            <h3>Award-Winning Excellence</h3>
+                            <p>Forbes 5-Star for 7 consecutive years, AAA Five Diamond, and ranked #2 in "World's Best Hotels" by Travel + Leisure.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item"><i class="fas fa-star"></i><br><strong>2</strong> Michelin stars</div>
+                    <div class="stat-item"><i class="fas fa-swimming-pool"></i><br><strong>3</strong> infinity pools</div>
+                    <div class="stat-item"><i class="fas fa-spa"></i><br><strong>5,000 m²</strong> spa</div>
+                    <div class="stat-item"><i class="fas fa-concierge-bell"></i><br><strong>24/7</strong> butler service</div>
+                </div>
+
+                <div class="section">
+                    <h3 style="color: var(--deep-blue); margin-bottom: 1.5rem;">Featured Rooms</h3>
+                    <div class="grid-3">
+                        <div class="card">
+                            <img class="card-img" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Ocean suite">
+                            <div class="card-content">
+                                <h3>Presidential Ocean Suite</h3>
+                                <p>120 m² · panoramic ocean views · private butler · steam room · king bed · marble bathroom with Jacuzzi.</p>
+                                <div class="badge-blue">from $2,400/night</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <img class="card-img" src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80" alt="Garden villa">
+                            <div class="card-content">
+                                <h3>Garden Villa</h3>
+                                <p>90 m² · private plunge pool · outdoor rain shower · garden view · separate living area · complimentary mini-bar.</p>
+                                <div class="badge-blue">from $1,650/night</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <img class="card-img" src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=800&q=80" alt="Sky loft">
+                            <div class="card-content">
+                                <h3>Sky Loft</h3>
+                                <p>80 m² · floor-to-ceiling windows · telescope · library · dual vanity · rainforest shower.</p>
+                                <div class="badge-blue">from $1,950/night</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABOUT US PANEL -->
+            <div id="about-panel" class="info-panel">
+                <h2 class="section-heading" style="border-left: none; padding-left: 0;"><i class="fas fa-flag"></i> About Azure Bay</h2>
+                
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80" alt="Historic building">
+                        <div class="card-content">
+                            <h3>Our Heritage</h3>
+                            <p>Azure Bay began as a private seaside estate for the Vanderbilt family in 1972. In 1975, it was transformed into a public hotel while retaining its Gilded Age elegance. The original carriage house now serves as our spa.</p>
+                            <p><strong>Architecture:</strong> Designed by Stanford White, the main building is a designated historic landmark. The recent $50 million renovation preserved every original detail while adding modern comforts.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>Our Mission</h3>
+                            <p style="font-size:1.2rem; font-style: italic; margin-bottom: 1.5rem;">"To provide an unparalleled luxury experience where every guest feels like the only guest. We blend timeless elegance with intuitive service, creating memories that last a lifetime."</p>
+                            <p><strong>Core Values:</strong> Excellence, Discretion, Anticipation, Personalization</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="color: var(--deep-blue); margin: 2rem 0 1rem;">Celebrity Guests & Royalty</h3>
+                <p style="margin-bottom: 1rem;">Over the past five decades, Azure Bay has welcomed more than <strong>200 celebrities, heads of state, and members of royal families</strong>.</p>
+                
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <div class="card-content">
+                            <h4>Royalty & World Leaders</h4>
+                            <ul style="margin-left: 1.5rem;">
+                                <li>Queen Elizabeth II (1983, 1992)</li>
+                                <li>King Charles III (1986)</li>
+                                <li>Emperor Akihito of Japan (1994)</li>
+                                <li>Queen Noor of Jordan (2001, 2005)</li>
+                                <li>Prince Albert of Monaco (2010)</li>
+                                <li>Nelson Mandela (1998)</li>
+                                <li>Mikhail Gorbachev (1992)</li>
+                                <li>Jacinda Ardern (2019)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <h4>Entertainment Icons</h4>
+                            <ul style="margin-left: 1.5rem;">
+                                <li>Grace Kelly (1977)</li>
+                                <li>Audrey Hepburn (1989)</li>
+                                <li>Frank Sinatra (1982, 1985)</li>
+                                <li>Elizabeth Taylor (1993)</li>
+                                <li>Sir Paul McCartney (2003)</li>
+                                <li>Madonna (2008)</li>
+                                <li>George Clooney (2012, 2017)</li>
+                                <li>Beyoncé & Jay-Z (2014, 2018)</li>
+                                <li>Leonardo DiCaprio (2016, 2021)</li>
+                                <li>Taylor Swift (2022)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="color: var(--deep-blue); margin: 2rem 0 1rem;">Accolades</h3>
+                <div class="grid-3">
+                    <div class="card"><div class="card-content">⭐ Forbes 5-Star (2018-2025) · 7 consecutive years</div></div>
+                    <div class="card"><div class="card-content">⭐ AAA Five Diamond Award · Since 2010</div></div>
+                    <div class="card"><div class="card-content">⭐ Travel + Leisure #2 World's Best Hotel 2024</div></div>
+                    <div class="card"><div class="card-content">⭐ Condé Nast Traveler Gold List 2024</div></div>
+                    <div class="card"><div class="card-content">⭐ World Luxury Hotel Awards · Best Coastal Resort</div></div>
+                </div>
+            </div>
+
+            <!-- BOOKING PANEL -->
+            <div id="booking-panel" class="info-panel">
+                <h2 class="section-heading" style="border-left: none; padding-left: 0;"><i class="fas fa-calendar-check"></i> Book Your Stay</h2>
+                
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Suite">
+                        <div class="card-content">
+                            <h3>Suite Rates</h3>
+                            <p><strong>Presidential Ocean Suite:</strong> $2,400/night · 120 m²</p>
+                            <p><strong>Garden Villa:</strong> $1,650/night · 90 m² with plunge pool</p>
+                            <p><strong>Sky Loft:</strong> $1,950/night · 80 m² with telescope</p>
+                            <p><strong>Ambassador Suite:</strong> $1,800/night · 100 m²</p>
+                            <p><strong>Vanderbilt Penthouse:</strong> $3,200/night · 200 m²</p>
+                            <p><strong>Deluxe Ocean View:</strong> $1,200/night · 50 m²</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>Reservation Policies</h3>
+                            <table class="info-table">
+                                <tr><td>Check-in / Check-out</td><td>3:00 PM / 12:00 PM</td></tr>
+                                <tr><td>Cancellation</td><td>Free up to 7 days before arrival</td></tr>
+                                <tr><td>Deposit</td><td>No deposit required for direct bookings</td></tr>
+                                <tr><td>Children</td><td>Welcome · Cribs available complimentary</td></tr>
+                                <tr><td>Pets</td><td>Small pets allowed ($100 fee)</td></tr>
+                                <tr><td>Payment methods</td><td>All major cards, AMEX, wire transfer</td></tr>
+                                <tr><td>Minimum stay</td><td>2 nights on weekends, 3 nights holidays</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card" style="margin-bottom: 2rem;">
+                    <div class="card-content">
+                        <h3>Included in Your Stay</h3>
+                        <div class="grid-2">
+                            <ul style="margin-left: 1.5rem;">
+                                <li><i class="fas fa-check" style="color:var(--deep-blue);"></i> Daily gourmet breakfast buffet</li>
+                                <li><i class="fas fa-check" style="color:var(--deep-blue);"></i> Complimentary high-speed WiFi</li>
+                                <li><i class="fas fa-check" style="color:var(--deep-blue);"></i> Access to Hidden Beach Cove</li>
+                                <li><i class="fas fa-check" style="color:var(--deep-blue);"></i> Fitness & wellness classes</li>
+                            </ul>
+                            <ul style="margin-left: 1.5rem;">
+                                <li><i class="fas fa-check" style="color:var(--deep-blue);"></i> Valet parking</li>
+                                <li><i class="fas fa-check" style="color:var(--deep-blue);"></i> Welcome champagne and chocolates</li>
+                                <li><i class="fas fa-check" style="color:var(--deep-blue);"></i> Evening turndown service</li>
+                                <li><i class="fas fa-check" style="color:var(--deep-blue);"></i> Beach cabanas and towels</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-card" style="margin-top: 2rem;">
+                    <h3 style="text-align: center; margin-bottom: 2rem;">Make a Reservation Request</h3>
+                    <form onsubmit="event.preventDefault(); alert('Thank you! Our concierge will confirm within 30 minutes.');">
+                        <div class="row-2">
+                            <div class="input-group">
+                                <label>Check-in Date</label>
+                                <input type="date" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Check-out Date</label>
+                                <input type="date" required>
+                            </div>
+                        </div>
+                        <div class="row-2">
+                            <div class="input-group">
+                                <label>Adults</label>
+                                <select>
+                                    <option>1</option><option>2</option><option>3</option><option>4</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Children</label>
+                                <select>
+                                    <option>0</option><option>1</option><option>2</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Suite Type</label>
+                            <select>
+                                <option>Presidential Ocean Suite</option>
+                                <option>Garden Villa</option>
+                                <option>Sky Loft</option>
+                                <option>Ambassador Suite</option>
+                                <option>Vanderbilt Penthouse</option>
+                                <option>Deluxe Ocean View</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Special Requests</label>
+                            <textarea rows="3" placeholder="Anniversary, allergies, early check-in..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-blue" style="width: 100%;">REQUEST RESERVATION</button>
+                    </form>
+                    <p style="text-align: center; margin-top: 1rem;"><i class="fas fa-lock"></i> Secure · No prepayment · Free cancellation</p>
+                </div>
+            </div>
+
+            <!-- MANAGEMENT PANEL -->
+            <div id="management-panel" class="info-panel">
+                <h2 class="section-heading" style="border-left: none; padding-left: 0;"><i class="fas fa-user-tie"></i> Management & Leadership</h2>
+                
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80" alt="Elena Voss">
+                        <div class="card-content">
+                            <h3>Elena Voss</h3>
+                            <p><strong>Managing Director</strong> · 25 years with Azure Bay</p>
+                            <p>Elena began as a front desk agent and has held every management position. Under her leadership, Azure Bay achieved its first Forbes 5-Star rating. She holds a Master's in Hospitality from Cornell University and speaks five languages.</p>
+                            <p><em>"Anticipatory service is our philosophy – knowing what guests need before they ask."</em></p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" alt="Renata Mittere">
+                        <div class="card-content">
+                            <h3>Renata Mittere</h3>
+                            <p><strong>Executive Chef</strong> · 3 Michelin stars, James Beard Award winner</p>
+                            <p>Renata crafts seasonal menus using locally-sourced ingredients. Her signature dish: butter-poached lobster with champagne foam. She leads a team of 45 chefs and has authored two bestselling cookbooks.</p>
+                            <p><em>"Every dish tells a story of our coastal heritage."</em></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>James Croft</h3>
+                            <p><strong>Rooms Director</strong> · 20 years experience, ex-Ritz Paris</p>
+                            <p>James leads housekeeping, maintenance, and a team of 50 butlers. He trains every butler personally in the art of discreet luxury. Under his leadership, guest satisfaction scores have reached 99.5%.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>Sophia Laurent</h3>
+                            <p><strong>Spa Director</strong> · 15 years, world-renowned therapist</p>
+                            <p>Sophia designed the award-winning 5,000m² Elysium Spa and oversees 35 therapists. She combines ancient healing techniques with modern wellness science. Featured in Condé Nast Traveler's "Top 10 Spa Directors."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--deep-blue); margin: 2rem 0 1rem;">Department Heads</h3>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-content">
+                            <h4>Michael Chen</h4>
+                            <p>Front Office Manager · 15 years · Speaks 4 languages</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <h4>David Okafor</h4>
+                            <p>Chief Concierge · Les Clefs d'Or member · 18 years</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <h4>Lisa Granger</h4>
+                            <p>Director of Events · 18 years · 500+ weddings planned</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <h4>Marco Silva</h4>
+                            <p>Restaurant Manager · 12 years · Master Sommelier</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <h4>Elena Park</h4>
+                            <p>Head Sommelier · Wine Spectator Award winner</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <h4>George Nakamura</h4>
+                            <p>Chief Engineer · Maintains historic building</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RATINGS PANEL -->
+            <div id="ratings-panel" class="info-panel">
+                <h2 class="section-heading" style="border-left: none; padding-left: 0;"><i class="fas fa-star"></i> Ratings & Guest Reviews</h2>
+                
+                <div style="display: flex; align-items: center; gap: 3rem; margin-bottom: 2rem; flex-wrap: wrap; background: white; padding: 2rem; box-shadow: var(--shadow);">
+                    <span style="font-size: 5rem; font-weight: 200; color: var(--deep-blue);">9.8</span>
+                    <div>
+                        <div style="color: var(--deep-blue); font-size: 2rem; letter-spacing: 5px;">★★★★★</div>
+                        <p style="font-size: 1.3rem; margin-top: 0.5rem;"><strong>Exceptional</strong> · Based on 1,248 verified guest reviews</p>
+                        <p>Ranked #2 in "World's Best Hotels" by Travel + Leisure 2024</p>
+                    </div>
+                </div>
+                
+                <h3 style="color: var(--deep-blue); margin-bottom: 1rem;">Detailed Category Ratings</h3>
+                <div class="grid-3" style="margin-bottom: 2rem;">
+                    <div class="card"><div class="card-content"><strong>Hospitality:</strong> 9.9/10 ⭐⭐⭐⭐⭐</div></div>
+                    <div class="card"><div class="card-content"><strong>Facilities:</strong> 9.7/10 ⭐⭐⭐⭐⭐</div></div>
+                    <div class="card"><div class="card-content"><strong>Food & Dining:</strong> 9.8/10 ⭐⭐⭐⭐⭐</div></div>
+                    <div class="card"><div class="card-content"><strong>Room Comfort:</strong> 9.8/10 ⭐⭐⭐⭐⭐</div></div>
+                    <div class="card"><div class="card-content"><strong>Ambience:</strong> 9.9/10 ⭐⭐⭐⭐⭐</div></div>
+                    <div class="card"><div class="card-content"><strong>Location:</strong> 9.6/10 ⭐⭐⭐⭐⭐</div></div>
+                    <div class="card"><div class="card-content"><strong>Cleanliness:</strong> 9.9/10 ⭐⭐⭐⭐⭐</div></div>
+                    <div class="card"><div class="card-content"><strong>Value for Money:</strong> 9.5/10 ⭐⭐⭐⭐⭐</div></div>
+                </div>
+                
+                <h3 style="color: var(--deep-blue); margin-bottom: 1rem;">Recent Guest Reviews</h3>
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="stars" style="margin-bottom: 0.5rem; color: var(--deep-blue);">★★★★★</div>
+                            <p><i class="fas fa-quote-left" style="color: var(--deep-blue);"></i> The best service I've ever experienced. Our butler anticipated every need before we could ask. The attention to detail is unmatched anywhere in the world.</p>
+                            <p style="margin-top: 0.5rem;"><strong>– Sarah Al-Maktoum, UAE</strong> · Presidential Suite · March 2024</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="stars" style="margin-bottom: 0.5rem; color: var(--deep-blue);">★★★★★</div>
+                            <p><i class="fas fa-quote-left" style="color: var(--deep-blue);"></i> The Elysium Spa is absolutely out of this world. The hammam ritual was the most relaxing experience of my life. Already planning our return next month.</p>
+                            <p style="margin-top: 0.5rem;"><strong>– Michael Chen, Canada</strong> · Garden Villa · February 2024</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="stars" style="margin-bottom: 0.5rem; color: var(--deep-blue);">★★★★★</div>
+                            <p><i class="fas fa-quote-left" style="color: var(--deep-blue);"></i> Chef Renata's tasting menu is a gastronomic journey. Every dish tells a story, and the wine pairings were perfection. A true culinary paradise.</p>
+                            <p style="margin-top: 0.5rem;"><strong>– James Thompson, London</strong> · Sky Loft · January 2024</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="stars" style="margin-bottom: 0.5rem; color: var(--deep-blue);">★★★★★</div>
+                            <p><i class="fas fa-quote-left" style="color: var(--deep-blue);"></i> Our honeymoon was made magical by the staff. They decorated our room with rose petals, left champagne, and arranged a private sunset dinner on the beach.</p>
+                            <p style="margin-top: 0.5rem;"><strong>– Priya & Rajesh Kumar, India</strong> · Ocean Suite · December 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATTRACTIONS PANEL -->
+            <div id="attractions-panel" class="info-panel">
+                <h2 class="section-heading" style="border-left: none; padding-left: 0;"><i class="fas fa-umbrella-beach"></i> Nearby Attractions</h2>
+                
+                <h3 style="color: var(--deep-blue); margin-bottom: 1rem;">Beaches & Nature</h3>
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Hidden Beach">
+                        <div class="card-content">
+                            <h3>Hidden Beach Cove</h3>
+                            <p><i class="fas fa-clock"></i> 5 minutes · Complimentary hotel shuttle</p>
+                            <p>A secluded white sand beach accessible only to hotel guests. Features a natural rock pool, complimentary cabanas with beverage service, and snorkeling equipment. Open sunrise to sunset.</p>
+                            <p><strong>Admission:</strong> Complimentary for guests</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Lighthouse">
+                        <div class="card-content">
+                            <h3>Pinnacle Point Lighthouse</h3>
+                            <p><i class="fas fa-clock"></i> 7 minutes · Guided tours daily</p>
+                            <p>Historic lighthouse built in 1892. Offers panoramic ocean views, a small maritime museum, and sunset champagne tours. The climb to the top rewards you with breathtaking 360-degree views of the coastline.</p>
+                            <p><strong>Tours:</strong> 10am-4pm daily · Sunset tour: 6pm (reservations required)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="Coastal Trail">
+                        <div class="card-content">
+                            <h3>Azure Coastal Trail</h3>
+                            <p><i class="fas fa-clock"></i> Trailhead at hotel</p>
+                            <p>A 5-mile scenic path along the cliffs with stunning ocean views. Perfect for morning jogs, hiking, or guided nature walks. Trail maps available at concierge. Benches and viewing platforms along the way.</p>
+                            <p><strong>Guided walks:</strong> Daily at 8am (free) · Duration: 2 hours</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1593111774240-cb0c6c9eaa23?auto=format&fit=crop&w=800&q=80" alt="Golf course">
+                        <div class="card-content">
+                            <h3>Pinnacle Golf & Country Club</h3>
+                            <p><i class="fas fa-clock"></i> 8 minutes · Private transfer available</p>
+                            <p>18-hole championship course designed by Tom Fazio. Features sea views from every hole, with challenging coastal winds. Club rental, caddies, and pro shop available. Restaurant and bar on site.</p>
+                            <p><strong>Green fees:</strong> $250 · Guest discount: 20% · Tee times: 7am-4pm</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--deep-blue); margin-bottom: 1rem;">Food & Wine</h3>
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?auto=format&fit=crop&w=800&q=80" alt="Vineyard">
+                        <div class="card-content">
+                            <h3>Azure Bay Vineyards</h3>
+                            <p><i class="fas fa-clock"></i> 10 minutes · Reserve through concierge</p>
+                            <p>Family-owned estate producing award-winning Pinot Noir and Chardonnay. Tasting room open daily with guided tours of the vineyard and cellar. The tasting flight includes five wines with cheese pairing.</p>
+                            <p><strong>Tastings:</strong> $45 (includes cheese pairing) · Hours: 11am-6pm daily</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1577083753695-e010191bacb5?auto=format&fit=crop&w=800&q=80" alt="Marina">
+                        <div class="card-content">
+                            <h3>Old Marina Seafood Market</h3>
+                            <p><i class="fas fa-clock"></i> 12 minutes · Water taxi available</p>
+                            <p>Historic fishing harbor with daily catch auctions every morning. Visit the oyster bar for fresh-shucked oysters and local craft beer. Several seafood restaurants line the dock.</p>
+                            <p><strong>Market hours:</strong> 7am-2pm · Oyster bar: 11am-8pm</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--deep-blue); margin-bottom: 1rem;">Culture & Arts</h3>
+                <div class="grid-2">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1560932650-1e0f4ec89a7d?auto=format&fit=crop&w=800&q=80" alt="Art museum">
+                        <div class="card-content">
+                            <h3>Azure Contemporary Art Museum</h3>
+                            <p><i class="fas fa-clock"></i> 15 minutes · Curator-led tours available</p>
+                            <p>World-class rotating exhibits featuring modern masters and emerging artists. Current exhibition: "Coastal Impressions" featuring local artists. Museum shop and café on site.</p>
+                            <p><strong>Hours:</strong> Tue-Sun 10am-6pm · Admission: $25 (guests free on Thursdays)</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1577083552431-6e5fd01988b7?auto=format&fit=crop&w=800&q=80" alt="Theater">
+                        <div class="card-content">
+                            <h3>The Grand Pavilion Theater</h3>
+                            <p><i class="fas fa-clock"></i> 12 minutes · Concierge can arrange tickets</p>
+                            <p>Restored 1920s theater hosting Broadway shows, concerts, and ballet performances. The ornate interior features original murals and crystal chandeliers. Upcoming: "The Phantom of the Opera" (March-April).</p>
+                            <p><strong>Box office:</strong> 10am-6pm · Performances: Wed-Sun evenings</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MEETINGS PANEL -->
+            <div id="meetings-panel" class="info-panel">
+                <h2 class="section-heading" style="border-left: none; padding-left: 0;"><i class="fas fa-calendar-alt"></i> Meetings & Events</h2>
+                
+                <h3 style="color: var(--deep-blue); margin-bottom: 1rem;">Professional Events</h3>
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1431540015161-0bf86838fb31?auto=format&fit=crop&w=800&q=80" alt="Boardroom">
+                        <div class="card-content">
+                            <h3>Executive Boardroom</h3>
+                            <p><strong>Capacity:</strong> 20 people · Boardroom style</p>
+                            <p><strong>Facilities:</strong> 4K video conferencing, translator booths, high-speed WiFi, whiteboards, premium stationery, smart boards</p>
+                            <p><strong>Catering:</strong> Custom coffee breaks, working lunches by Chef Renata</p>
+                            <p><strong>Rates:</strong> Half-day from $1,200 · Full-day from $2,000</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80" alt="Conference hall">
+                        <div class="card-content">
+                            <h3>Azure Conference Hall</h3>
+                            <p><strong>Capacity:</strong> 120 theater style · 80 classroom · 60 boardroom</p>
+                            <p><strong>Facilities:</strong> Built-in stage, 4K projector, surround sound, podium with teleprompter, green room, translation booths</p>
+                            <p><strong>Catering:</strong> Full-service coffee breaks, buffet lunches, gala dinner options</p>
+                            <p><strong>Rates:</strong> Full-day from $2,800 · Half-day from $1,800</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>Breakout Rooms (4)</h3>
+                            <p>Each room: 10-15 people · Natural light, flip charts, smart TVs, whiteboards. Ideal for workshops and small group sessions. Available at $400 half-day, $700 full-day.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>Networking Lounge</h3>
+                            <p>Open space with barista coffee bar, comfortable seating for 40 people. Perfect for informal gatherings, coffee breaks, and post-event receptions. Available at $500 for 4 hours.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--deep-blue); margin-bottom: 1rem;">Weddings & Celebrations</h3>
+                <div class="grid-2">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" alt="Wedding">
+                        <div class="card-content">
+                            <h3>Weddings & Receptions</h3>
+                            <p><strong>Venues:</strong></p>
+                            <ul style="margin-left: 1.5rem;">
+                                <li>Azure Ballroom: 400 guests seated, 600 cocktail</li>
+                                <li>Ocean Terrace: 150 guests, sunset views</li>
+                                <li>Beachfront: 100 guests, ceremony on sand</li>
+                                <li>Vanderbilt Library: 50 guests, intimate setting</li>
+                            </ul>
+                            <p><strong>Included:</strong> Wedding coordinator, floral arrangements, custom menu by Chef Renata, premium bar package, champagne toast, wedding cake, live music coordination, bridal suite</p>
+                            <p><strong>Packages starting from:</strong> $15,000 (50 guests) to $45,000 (200+ guests)</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80" alt="Celebration">
+                        <div class="card-content">
+                            <h3>Private Celebrations</h3>
+                            <p><strong>Birthdays & Anniversaries:</strong></p>
+                            <ul style="margin-left: 1.5rem;">
+                                <li>Private dining room: 30 guests</li>
+                                <li>Vanderbilt Library: 50 guests</li>
+                                <li>Poolside: 80 guests</li>
+                                <li>Beach cabanas: 20 guests</li>
+                                <li>Wine cellar: 12 guests (intimate dinners)</li>
+                            </ul>
+                            <p><strong>Catering:</strong> Multi-course dinner, cocktail receptions, custom cakes, children's menu available, sommelier pairing</p>
+                            <p><strong>Extras:</strong> Decoration assistance, AV for slideshows, dance floor, live music, photography packages</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SERVICES PANEL -->
+            <div id="services-panel" class="info-panel">
+                <h2 class="section-heading" style="border-left: none; padding-left: 0;"><i class="fas fa-concierge-bell"></i> Our Services</h2>
+                
+                <h3 style="color: var(--deep-blue); margin-bottom: 1rem;">Dining Experiences</h3>
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Vanderbilt Grill">
+                        <div class="card-content">
+                            <h3>The Vanderbilt Grill</h3>
+                            <p><strong>Cuisine:</strong> Contemporary fine dining · 2 Michelin stars</p>
+                            <p>Chef Renata's seasonal tasting menu features the finest local seafood and estate-grown produce. Wine cellar with 2,000+ labels and a dedicated sommelier.</p>
+                            <p><i class="fas fa-clock"></i> Dinner: Wed-Sun 6pm-10pm · Dress code: Elegant</p>
+                            <p><strong>Signature dishes:</strong> Butter-poached lobster, Wagyu beef, Chocolate soufflé</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?auto=format&fit=crop&w=800&q=80" alt="Beach Club">
+                        <div class="card-content">
+                            <h3>Azure Beach Club</h3>
+                            <p><strong>Cuisine:</strong> Mediterranean beachfront casual</p>
+                            <p>Open for lunch and sunset cocktails. Fresh seafood, grilled specialties, and creative cocktails. Live music on weekends.</p>
+                            <p><i class="fas fa-clock"></i> Daily 11am-8pm · No dress code</p>
+                            <p><strong>Signature:</strong> Lobster roll, passion fruit mojito, grilled octopus</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Breakfast">
+                        <div class="card-content">
+                            <h3>Conservatory Breakfast</h3>
+                            <p>Daily breakfast buffet in the historic conservatory. Made-to-order omelets, fresh pastries, exotic fruits, and a champagne bar. Served 7am-11am daily. Included in all room rates.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80" alt="Private dining">
+                        <div class="card-content">
+                            <h3>Private Dining</h3>
+                            <p>Intimate dinners in the wine cellar (seats 12) or celebrations in the Vanderbilt library (seats 30). Custom menus available, sommelier pairing, personal waiter.</p>
+                            <p><strong>Advance reservation required</strong> (48 hours)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--deep-blue); margin-bottom: 1rem;">Wellness & Recreation</h3>
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80" alt="Spa">
+                        <div class="card-content">
+                            <h3>Elysium Spa</h3>
+                            <p><strong>5,000m² wellness sanctuary</strong></p>
+                            <p>12 treatment rooms, hammam, sauna, steam rooms, and relaxation lounges. Signature treatments include hot stone massage, Ayurvedic therapies, and marine wraps. Fitness center with personal trainers.</p>
+                            <p><strong>Hours:</strong> Daily 8am-9pm · Treatments from $150</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=800&q=80" alt="Pool">
+                        <div class="card-content">
+                            <h3>Infinity Pools</h3>
+                            <p>Three oceanfront infinity pools with heated saltwater. Poolside service with cocktails and light bites. Adults-only serenity pool, family pool with kids' area, and lap pool for swimming.</p>
+                            <p><strong>Hours:</strong> 7am-9pm · Towels and cabanas complimentary</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--deep-blue); margin-bottom: 1rem;">Concierge Services</h3>
+                <div class="grid-3" style="margin-bottom: 2rem;">
+                    <div class="card"><div class="card-content"><i class="fas fa-wifi"></i> <strong>WiFi:</strong> Free 500 Mbps throughout</div></div>
+                    <div class="card"><div class="card-content"><i class="fas fa-broom"></i> <strong>Housekeeping:</strong> Twice daily with turndown</div></div>
+                    <div class="card"><div class="card-content"><i class="fas fa-car"></i> <strong>Car rental:</strong> From $145/day</div></div>
+                    <div class="card"><div class="card-content"><i class="fas fa-tshirt"></i> <strong>Laundry:</strong> Same-day service</div></div>
+                    <div class="card"><div class="card-content"><i class="fas fa-baby"></i> <strong>Babysitting:</strong> Certified nannies</div></div>
+                    <div class="card"><div class="card-content"><i class="fas fa-plane"></i> <strong>Airport transfers:</strong> $195 private car</div></div>
+                </div>
+
+                <h3 style="color: var(--deep-blue); margin-bottom: 1rem;">Vehicle Rental</h3>
+                <div class="grid-3">
+                    <div class="card"><div class="card-content"><strong>Luxury Sedans</strong><br>Mercedes S-Class, BMW 7 Series<br>From $195/day</div></div>
+                    <div class="card"><div class="card-content"><strong>Convertibles</strong><br>Mustang, BMW Z4<br>From $145/day</div></div>
+                    <div class="card"><div class="card-content"><strong>SUVs</strong><br>Range Rover, Cadillac Escalade<br>From $225/day</div></div>
+                </div>
+            </div>
+
+            <!-- CONTACT PANEL -->
+            <div id="contact-panel" class="info-panel">
+                <h2 class="section-heading" style="border-left: none; padding-left: 0;"><i class="fas fa-envelope-open-text"></i> Contact Us</h2>
+                
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>Hotel Information</h3>
+                            <table class="info-table">
+                                <tr><td><i class="fas fa-map-pin"></i> Address</td><td>100 Azure Bay Drive, Malibu, CA 90265, USA</td></tr>
+                                <tr><td><i class="fas fa-phone-alt"></i> Reservations</td><td>+1 (310) 555-2300 (24/7)</td></tr>
+                                <tr><td><i class="fas fa-phone"></i> Concierge</td><td>+1 (310) 555-2400 (24/7)</td></tr>
+                                <tr><td><i class="fas fa-fax"></i> Fax</td><td>+1 (310) 555-2401</td></tr>
+                                <tr><td><i class="fas fa-envelope"></i> Email</td><td>reservations@azurebay.com</td></tr>
+                                <tr><td><i class="fas fa-envelope"></i> Concierge email</td><td>concierge@azurebay.com</td></tr>
+                                <tr><td><i class="fas fa-clock"></i> Front Desk</td><td>Open 24 hours · 7 days a week</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>Department Contacts</h3>
+                            <table class="info-table">
+                                <tr><td>Group Sales</td><td>groups@azurebay.com · +1 (310) 555-2305</td></tr>
+                                <tr><td>Weddings</td><td>weddings@azurebay.com · +1 (310) 555-2306</td></tr>
+                                <tr><td>Spa & Wellness</td><td>spa@azurebay.com · +1 (310) 555-2307</td></tr>
+                                <tr><td>Media Inquiries</td><td>press@azurebay.com · +1 (310) 555-2308</td></tr>
+                                <tr><td>Human Resources</td><td>careers@azurebay.com · +1 (310) 555-2309</td></tr>
+                                <tr><td>Events & Catering</td><td>events@azurebay.com · +1 (310) 555-2310</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>Transportation</h3>
+                            <p><i class="fas fa-plane"></i> <strong>Los Angeles International Airport (LAX):</strong> 45 minutes · Private car $195 · Executive SUV $275</p>
+                            <p><i class="fas fa-train"></i> <strong>Union Station:</strong> 1 hour · Concierge can arrange private car or train tickets</p>
+                            <p><i class="fas fa-car"></i> <strong>Parking:</strong> Complimentary valet for all guests</p>
+                            <p><i class="fas fa-shuttle-van"></i> <strong>Hotel shuttle:</strong> Complimentary within 5 miles</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>Business Hours</h3>
+                            <p><strong>Front Desk & Concierge:</strong> 24/7</p>
+                            <p><strong>Restaurants:</strong> Vanderbilt Grill Wed-Sun 6pm-10pm · Beach Club daily 11am-8pm</p>
+                            <p><strong>Spa:</strong> Daily 8am-9pm</p>
+                            <p><strong>Fitness Center:</strong> 24/7 access for guests</p>
+                            <p><strong>Pool areas:</strong> 7am-9pm daily</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-card" style="margin-top: 2rem;">
+                    <h3 style="text-align: center; margin-bottom: 2rem;">Send Us a Message</h3>
+                    <form onsubmit="event.preventDefault(); alert('Thank you. We will reply within 1 hour.');">
+                        <div class="row-2">
+                            <div class="input-group">
+                                <label>First Name</label>
+                                <input type="text" placeholder="Your first name" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Last Name</label>
+                                <input type="text" placeholder="Your last name" required>
+                            </div>
+                        </div>
+                        <div class="row-2">
+                            <div class="input-group">
+                                <label>Email</label>
+                                <input type="email" placeholder="you@example.com" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Phone</label>
+                                <input type="tel" placeholder="+1 (123) 456-7890">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Department</label>
+                            <select>
+                                <option>Reservations</option>
+                                <option>Concierge</option>
+                                <option>Group Sales</option>
+                                <option>Weddings</option>
+                                <option>Spa</option>
+                                <option>General Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Message</label>
+                            <textarea rows="4" placeholder="How can we assist you?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-blue" style="width: 100%;">SEND MESSAGE</button>
+                    </form>
+                </div>
+
+                <div class="map-container" style="margin-top: 2rem;">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d423286.27405770525!2d-118.69192057536455!3d34.02016130653294!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80e81da9f0b63715%3A0x94d5e56b72c3e6c9!2sMalibu%2C%20CA%2090265!5e0!3m2!1sen!2sin!4v1710000000000" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- LOGIN PANEL -->
+            <div id="login-panel" class="info-panel">
+                <h2 class="section-heading" style="border-left: none; padding-left: 0;"><i class="fas fa-sign-in-alt"></i> Member Login</h2>
+                
+                <div class="grid-2">
+                    <div class="form-card" style="margin:0;">
+                        <h3 style="text-align: center; margin-bottom: 2rem;">Sign In to Your Account</h3>
+                        <form onsubmit="event.preventDefault(); alert('Login functionality would be implemented here.');">
+                            <div class="input-group">
+                                <label>Email Address</label>
+                                <input type="email" placeholder="your@email.com" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Password</label>
+                                <input type="password" placeholder="••••••••" required>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                                <label>
+                                    <input type="checkbox"> Remember me
+                                </label>
+                                <a href="#" style="color: var(--deep-blue);">Forgot password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-blue" style="width: 100%;">SIGN IN</button>
+                        </form>
+                        <p style="text-align: center; margin-top: 1.5rem;">
+                            Don't have an account? <a href="#" onclick="showSection('register'); return false;" style="color: var(--deep-blue); font-weight: 600;">Register here</a>
+                        </p>
+                    </div>
+                    
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80" alt="Member benefits">
+                        <div class="card-content">
+                            <h3>Member Benefits</h3>
+                            <ul style="margin-left: 1.5rem;">
+                                <li>Exclusive member rates (up to 15% off)</li>
+                                <li>Earn 10 points per $1 spent</li>
+                                <li>Redeem points for free nights starting at 5,000 points</li>
+                                <li>Early check-in & late check-out (subject to availability)</li>
+                                <li>Complimentary room upgrades for Platinum members</li>
+                                <li>Welcome amenity on every stay</li>
+                                <li>Access to members-only events and experiences</li>
+                                <li>Birthday & anniversary special offers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REGISTER PANEL -->
+            <div id="register-panel" class="info-panel">
+                <h2 class="section-heading" style="border-left: none; padding-left: 0;"><i class="fas fa-user-plus"></i> Create an Account</h2>
+                
+                <div class="grid-2">
+                    <div class="form-card" style="margin:0;">
+                        <h3 style="text-align: center; margin-bottom: 2rem;">Join Azure Bay Rewards</h3>
+                        <form onsubmit="event.preventDefault(); alert('Registration functionality would be implemented here.');">
+                            <div class="row-2">
+                                <div class="input-group">
+                                    <label>First Name</label>
+                                    <input type="text" placeholder="John" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Last Name</label>
+                                    <input type="text" placeholder="Doe" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Email Address</label>
+                                <input type="email" placeholder="your@email.com" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Phone Number</label>
+                                <input type="tel" placeholder="+1 (123) 456-7890">
+                            </div>
+                            <div class="row-2">
+                                <div class="input-group">
+                                    <label>Password</label>
+                                    <input type="password" placeholder="••••••••" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Confirm Password</label>
+                                    <input type="password" placeholder="••••••••" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Country of Residence</label>
+                                <select>
+                                    <option>United States</option>
+                                    <option>Canada</option>
+                                    <option>United Kingdom</option>
+                                    <option>Australia</option>
+                                    <option>India</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <label>
+                                    <input type="checkbox" required> I agree to the <a href="#" style="color: var(--deep-blue);">Terms & Conditions</a> and <a href="#" style="color: var(--deep-blue);">Privacy Policy</a>
+                                </label>
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <label>
+                                    <input type="checkbox"> I would like to receive exclusive offers and newsletters
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-blue" style="width: 100%;">CREATE ACCOUNT</button>
+                        </form>
+                        <p style="text-align: center; margin-top: 1.5rem;">
+                            Already have an account? <a href="#" onclick="showSection('login'); return false;" style="color: var(--deep-blue); font-weight: 600;">Sign in</a>
+                        </p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>Welcome Bonus</h3>
+                            <div style="background: #e2eaf8; padding: 1.5rem; margin: 1.5rem 0; text-align: center;">
+                                <p style="font-size: 2rem; color: var(--deep-blue); font-weight: bold;">500</p>
+                                <p style="font-size: 1.2rem;">Bonus Points</p>
+                                <p>upon registration</p>
+                            </div>
+                            
+                            <h4 style="margin: 1.5rem 0 0.5rem;">Membership Tiers</h4>
+                            <ul style="margin-left: 1.5rem;">
+                                <li><strong>Silver:</strong> 0-4,999 points · Member rates + welcome amenity</li>
+                                <li><strong>Gold:</strong> 5,000-14,999 points · Room upgrades + late checkout</li>
+                                <li><strong>Platinum:</strong> 15,000+ points · Suite upgrades + executive lounge access</li>
+                            </ul>
+                            
+                            <h4 style="margin: 1.5rem 0 0.5rem;">Special Offer</h4>
+                            <p style="background: #f0f4ff; padding: 1rem;">Register today and receive <strong>15% off</strong> your first stay!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hotel Features Stats (always visible) -->
+            <div class="stats-grid">
+                <div class="stat-item"><i class="fas fa-star"></i><br><strong>2</strong> Michelin stars</div>
+                <div class="stat-item"><i class="fas fa-swimming-pool"></i><br><strong>3</strong> infinity pools</div>
+                <div class="stat-item"><i class="fas fa-spa"></i><br><strong>5,000 m²</strong> spa</div>
+                <div class="stat-item"><i class="fas fa-concierge-bell"></i><br><strong>24/7</strong> butler service</div>
+            </div>
+        </div>
+    </main>
+
+    <button id="backToTop" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <i class="fas fa-map-pin"></i> 100 Azure Drive, Bayfront<br>
+                <i class="fas fa-phone-alt"></i> +1 (800) 555 0199<br>
+                <i class="fas fa-envelope"></i> concierge@azurebay.com
+            </div>
+            <div class="footer-col">
+                <h4>Follow us</h4>
+                <i class="fab fa-instagram"></i> instagram/azurebay<br>
+                <i class="fab fa-facebook"></i> facebook/azurebay<br>
+                <i class="fab fa-tripadvisor"></i> tripadvisor
+            </div>
+            <div class="footer-col">
+                <h4>Awards</h4>
+                <p>⭐ Forbes 5-star 2024<br>⭐ World luxury hotel awards</p>
+            </div>
+        </div>
+        <div class="copyright">
+            AZURE BAY · THE 5-STAR EXPERIENCE · since 1972
+        </div>
+    </footer>
+
+    <script>
+        function showSection(section) {
+            // Hide all panels
+            const panels = document.querySelectorAll('.info-panel');
+            panels.forEach(panel => panel.classList.remove('active'));
+            
+            // Show selected panel
+            const selectedPanel = document.getElementById(section + '-panel');
+            if (selectedPanel) {
+                selectedPanel.classList.add('active');
+            }
+            
+            // Update active state in navigation
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            // Find and highlight the clicked nav link
+            navLinks.forEach(link => {
+                if (link.textContent.trim().toLowerCase().includes(section)) {
+                    link.classList.add('active');
+                }
+                if (section === 'home' && link.textContent.trim() === 'Home') {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Scroll to the panels section smoothly
+            const panelsSection = document.querySelector('.info-panel');
+            if (panelsSection) {
+                panelsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Back to top button functionality
+        window.onscroll = function() {
+            const backToTop = document.getElementById('backToTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize with home panel active
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if there's a hash in the URL
+            const hash = window.location.hash.substring(1);
+            const validSections = ['home', 'about', 'booking', 'management', 'ratings', 'attractions', 'meetings', 'services', 'contact', 'login', 'register'];
+            if (hash && validSections.includes(hash)) {
+                showSection(hash);
+            } else {
+                showSection('home');
+            }
+        });
+    </script>
+</body>
+</html>

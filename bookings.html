@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Bay · Book Your Stay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #ffffff; color: #1e1e2a; }
+        :root { --deep-blue: #0a2540; --rich-black: #121212; --shadow: 0 20px 35px -8px rgba(5,15,35,0.2); }
+        h1, h2, h3, .logo span { font-family: 'Playfair Display', serif; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        
+        header { background: var(--rich-black); padding: 0.7rem 2rem; position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--deep-blue); }
+        .logo i { font-size: 2.3rem; color: white; }
+        .logo span { font-size: 1.8rem; color: white; text-transform: uppercase; border-left: 2px solid white; padding-left: 1rem; }
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a { color: #d0d9ec; text-decoration: none; font-weight: 500; padding: 0.5rem 0; border-bottom: 2px solid transparent; }
+        .nav-links a:hover, .nav-links a.active { border-bottom-color: white; color: white; }
+        
+        .page-title { text-align: center; padding: 3rem 0 1.5rem; font-size: 2.8rem; color: var(--deep-blue); border-bottom: 2px solid var(--deep-blue); display: inline-block; margin: 0 auto; }
+        
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+        
+        .form-card { background: white; padding: 2.5rem; box-shadow: var(--shadow); border: 1px solid #eef2f7; }
+        .section-heading { font-size: 2.2rem; border-left: 6px solid var(--deep-blue); padding-left: 1.5rem; margin-bottom: 2rem; }
+        
+        .input-group { margin-bottom: 1.5rem; }
+        .input-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--deep-blue); }
+        .input-group input, .input-group select, .input-group textarea { width: 100%; padding: 0.9rem 1rem; border: 1px solid #ccc; background: #fcfdff; font-size: 1rem; }
+        
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        
+        .btn { display: inline-block; background: transparent; border: 2px solid var(--deep-blue); color: var(--rich-black); padding: 0.7rem 2rem; font-weight: 600; text-decoration: none; cursor: pointer; font-size: 1rem; width: 100%; }
+        .btn:hover { background: var(--deep-blue); color: white; }
+        .btn-blue { background: var(--deep-blue); border: 2px solid var(--deep-blue); color: white; }
+        
+        .card { background: white; box-shadow: var(--shadow); border: 1px solid #eef2f7; margin-bottom: 2rem; }
+        .card-img { width: 100%; height: 220px; object-fit: cover; }
+        .card-content { padding: 1.8rem; }
+        .card-content h3 { font-size: 1.7rem; color: var(--deep-blue); margin-bottom: 0.8rem; }
+        
+        .info-table { width: 100%; border-collapse: collapse; }
+        .info-table td { padding: 0.8rem; border-bottom: 1px solid #eef2f7; }
+        .info-table td:first-child { font-weight: 600; color: var(--deep-blue); width: 40%; }
+        
+        footer { background: var(--rich-black); color: #cdd9ed; padding: 3rem 2rem 2rem; margin-top: 4rem; border-top: 4px solid var(--deep-blue); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2.5rem; max-width: 1300px; margin: 0 auto; }
+        .copyright { text-align: center; border-top: 1px solid #1f3f5c; padding-top: 2rem; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-crown"></i>
+            <span>AZURE BAY</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="booking.html" class="active">Booking</a>
+            <a href="management.html">Management</a>
+            <a href="ratings.html">Ratings</a>
+            <a href="attractions.html">Attractions</a>
+            <a href="meetings.html">Meetings & Events</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title"><i class="fas fa-calendar-check"></i> BOOK YOUR STAY</h1>
+        
+        <div class="grid-2">
+            <div class="form-card">
+                <h2 style="text-align:center; margin-bottom:2rem;">Reservation Request</h2>
+                <form onsubmit="event.preventDefault(); alert('Thank you! Our concierge will confirm within 30 minutes.');">
+                    <div class="row-2">
+                        <div class="input-group">
+                            <label>Check‑in</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Check‑out</label>
+                            <input type="date" required>
+                        </div>
+                    </div>
+                    <div class="row-2">
+                        <div class="input-group">
+                            <label>Adults</label>
+                            <select>
+                                <option>1</option><option>2</option><option>3</option><option>4</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Children</label>
+                            <select>
+                                <option>0</option><option>1</option><option>2</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Suite type</label>
+                        <select>
+                            <option>Presidential Ocean Suite</option>
+                            <option>Garden Villa</option>
+                            <option>Sky Loft</option>
+                            <option>Ambassador Suite</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Special requests</label>
+                        <textarea rows="3" placeholder="Anniversary, allergies..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-blue">REQUEST RESERVATION</button>
+                </form>
+                <p style="margin-top:1.5rem; text-align:center;"><i class="fas fa-lock"></i> Secure · No prepayment · Free cancellation</p>
+            </div>
+
+            <div>
+                <div class="card">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1584132915807-fd1f5fbc078f?auto=format&fit=crop&w=800&q=80" alt="Suite">
+                    <div class="card-content">
+                        <h3>Reservation Policies</h3>
+                        <table class="info-table">
+                            <tr><td>Check-in/out</td><td>3:00 PM / 12:00 PM</td></tr>
+                            <tr><td>Cancellation</td><td>Free up to 7 days before</td></tr>
+                            <tr><td>Deposit</td><td>No deposit required</td></tr>
+                            <tr><td>Children</td><td>Welcome, cribs available</td></tr>
+                            <tr><td>Pets</td><td>Small pets allowed (fee)</td></tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Included in Your Stay</h3>
+                        <ul style="list-style:none;">
+                            <li><i class="fas fa-check" style="color:var(--deep-blue);"></i> Daily breakfast buffet</li>
+                            <li><i class="fas fa-check" style="color:var(--deep-blue);"></i> Complimentary WiFi</li>
+                            <li><i class="fas fa-check" style="color:var(--deep-blue);"></i> Access to Hidden Beach Cove</li>
+                            <li><i class="fas fa-check" style="color:var(--deep-blue);"></i> Valet parking</li>
+                            <li><i class="fas fa-check" style="color:var(--deep-blue);"></i> Welcome champagne</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <i class="fas fa-map-pin"></i> 100 Azure Drive, Bayfront<br>
+                <i class="fas fa-phone-alt"></i> +1 (800) 555 0199<br>
+                <i class="fas fa-envelope"></i> concierge@azurebay.com
+            </div>
+            <div class="footer-col">
+                <h4>Follow us</h4>
+                <i class="fab fa-instagram"></i> instagram/azurebay<br>
+                <i class="fab fa-facebook"></i> facebook/azurebay<br>
+                <i class="fab fa-tripadvisor"></i> tripadvisor
+            </div>
+            <div class="footer-col">
+                <h4>Awards</h4>
+                <p>⭐ Forbes 5-star 2024<br>⭐ World luxury hotel awards</p>
+            </div>
+        </div>
+        <div class="copyright">
+            AZURE BAY · THE 5-STAR EXPERIENCE · since 1972
+        </div>
+    </footer>
+</body>
+</html>

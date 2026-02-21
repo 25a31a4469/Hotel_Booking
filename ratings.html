@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Bay · Ratings & Reviews</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #ffffff; color: #1e1e2a; }
+        :root { --deep-blue: #0a2540; --rich-black: #121212; --shadow: 0 20px 35px -8px rgba(5,15,35,0.2); }
+        h1, h2, h3, .logo span { font-family: 'Playfair Display', serif; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        
+        header { background: var(--rich-black); padding: 0.7rem 2rem; position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--deep-blue); }
+        .logo i { font-size: 2.3rem; color: white; }
+        .logo span { font-size: 1.8rem; color: white; text-transform: uppercase; border-left: 2px solid white; padding-left: 1rem; }
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a { color: #d0d9ec; text-decoration: none; font-weight: 500; padding: 0.5rem 0; border-bottom: 2px solid transparent; }
+        .nav-links a:hover, .nav-links a.active { border-bottom-color: white; color: white; }
+        
+        .page-title { text-align: center; padding: 3rem 0 1.5rem; font-size: 2.8rem; color: var(--deep-blue); border-bottom: 2px solid var(--deep-blue); display: inline-block; margin: 0 auto; }
+        
+        .rating-summary { display: flex; gap: 2rem; align-items: center; margin: 2rem 0; }
+        .stars { color: var(--deep-blue); letter-spacing: 3px; font-size: 1.3rem; }
+        
+        .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+        .section { margin: 3.5rem 0; }
+        .section-heading { font-size: 2.2rem; border-left: 6px solid var(--deep-blue); padding-left: 1.5rem; margin-bottom: 2rem; }
+        
+        .card { background: white; box-shadow: var(--shadow); border: 1px solid #eef2f7; text-align: center; }
+        .card-content { padding: 1.8rem; }
+        .card-content h3 { font-size: 1.5rem; color: var(--deep-blue); margin: 1rem 0; }
+        
+        .form-card { background: white; padding: 2.5rem; box-shadow: var(--shadow); }
+        .input-group { margin-bottom: 1.5rem; }
+        .input-group textarea { width: 100%; padding: 0.9rem; border: 1px solid #ccc; }
+        
+        .btn { background: var(--deep-blue); border: 2px solid var(--deep-blue); color: white; padding: 0.7rem 2rem; font-weight: 600; cursor: pointer; width: 100%; }
+        .btn:hover { background: transparent; color: var(--deep-blue); }
+        
+        .rating-category { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .review-item { padding: 1rem 0; border-bottom: 1px solid #eef2f7; }
+        
+        footer { background: var(--rich-black); color: #cdd9ed; padding: 3rem 2rem 2rem; margin-top: 4rem; border-top: 4px solid var(--deep-blue); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2.5rem; max-width: 1300px; margin: 0 auto; }
+        .copyright { text-align: center; border-top: 1px solid #1f3f5c; padding-top: 2rem; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-crown"></i>
+            <span>AZURE BAY</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="booking.html">Booking</a>
+            <a href="management.html">Management</a>
+            <a href="ratings.html" class="active">Ratings</a>
+            <a href="attractions.html">Attractions</a>
+            <a href="meetings.html">Meetings & Events</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title"><i class="fas fa-star"></i> RATINGS & REVIEWS</h1>
+        
+        <div class="rating-summary">
+            <span style="font-size:5rem; font-weight:200;">9.8</span>
+            <div>
+                <span class="stars">★★★★★</span>
+                <span style="font-size:1.4rem; display:block;">exceptional</span>
+                <span>1,248 verified guest reviews</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-heading">Detailed Ratings</h2>
+            <div class="grid-5">
+                <div class="card">
+                    <div class="card-content">
+                        <i class="fas fa-smile" style="font-size:2.5rem; color:var(--deep-blue);"></i>
+                        <h3>Hospitality</h3>
+                        <div class="stars">★★★★★</div>
+                        <p><strong>9.9</strong>/10</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <i class="fas fa-building" style="font-size:2.5rem; color:var(--deep-blue);"></i>
+                        <h3>Facilities</h3>
+                        <div class="stars">★★★★★</div>
+                        <p><strong>9.7</strong>/10</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <i class="fas fa-utensils" style="font-size:2.5rem; color:var(--deep-blue);"></i>
+                        <h3>Food</h3>
+                        <div class="stars">★★★★★</div>
+                        <p><strong>9.8</strong>/10</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <i class="fas fa-bed" style="font-size:2.5rem; color:var(--deep-blue);"></i>
+                        <h3>Room</h3>
+                        <div class="stars">★★★★★</div>
+                        <p><strong>9.8</strong>/10</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <i class="fas fa-tree" style="font-size:2.5rem; color:var(--deep-blue);"></i>
+                        <h3>Ambience</h3>
+                        <div class="stars">★★★★★</div>
+                        <p><strong>9.9</strong>/10</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-heading">Recent Guest Reviews</h2>
+            <div style="background:white; padding:2rem; box-shadow:var(--shadow);">
+                <div class="review-item">
+                    <span class="stars">★★★★★</span> 
+                    <strong>“Best service in the world”</strong> – Butler anticipated every need. <i>– Sarah, UAE</i>
+                </div>
+                <div class="review-item">
+                    <span class="stars">★★★★★</span> 
+                    <strong>“Spa is out of this world”</strong> – The hammam ritual was incredible. <i>– Michael, Canada</i>
+                </div>
+                <div class="review-item">
+                    <span class="stars">★★★★★</span> 
+                    <strong>“Gastronomic paradise”</strong> – Chef Renata's tasting menu is a journey. <i>– James T., London</i>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-heading">Rate Your Experience</h2>
+            <div class="form-card">
+                <div class="rating-category">
+                    <span>Hospitality</span>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <div class="rating-category">
+                    <span>Facilities</span>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <div class="rating-category">
+                    <span>Food</span>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <div class="input-group">
+                    <label>Your Review</label>
+                    <textarea rows="4" placeholder="Share your experience..."></textarea>
+                </div>
+                <button class="btn" onclick="alert('Thank you for your rating!')">Submit Rating</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <i class="fas fa-map-pin"></i> 100 Azure Drive, Bayfront<br>
+                <i class="fas fa-phone-alt"></i> +1 (800) 555 0199<br>
+                <i class="fas fa-envelope"></i> concierge@azurebay.com
+            </div>
+            <div class="footer-col">
+                <h4>Follow us</h4>
+                <i class="fab fa-instagram"></i> instagram/azurebay<br>
+                <i class="fab fa-facebook"></i> facebook/azurebay<br>
+                <i class="fab fa-tripadvisor"></i> tripadvisor
+            </div>
+            <div class="footer-col">
+                <h4>Awards</h4>
+                <p>⭐ Forbes 5-star 2024<br>⭐ World luxury hotel awards</p>
+            </div>
+        </div>
+        <div class="copyright">
+            AZURE BAY · THE 5-STAR EXPERIENCE · since 1972
+        </div>
+    </footer>
+</body>
+</html>
